@@ -1,0 +1,197 @@
+# Created by https://ken.io
+
+## IDE Begin ##
+
+### AI
+.claude/
+.opencode/
+.cursor/
+.trae/
+.qoder/
+.codebuddy/
+.pi/
+.zcode/
+
+### VS
+.vs/*
+.vscode/*
+
+### JetBrains
+.idea/*
+.gocache/*
+.idea_modules/*
+out/*
+*.iml
+*.ipr
+*.iws
+
+## IDE End ##
+
+## Build Begin ##
+
+### Build floders ###
+bin/
+debug/
+release/
+target/
+build/
+output/
+
+### Build files ###
+*.exe
+*.dll
+*.so
+
+## Build End ##
+
+## FrontEnd Begin ##
+node_modules/
+dist/
+dist-ssr/
+*.local
+.pnpm-store/
+## FrontEnd End ##
+
+## Cangjie Begin ##
+
+### Cangjie build results
+*.a
+*.o
+*.ll
+
+### Cangjie cjpm file
+cjpm.lock
+
+## Cangjie End ##
+
+## Dotnet Begin ##
+
+### .NET build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+### Publish
+*.pubxml
+PublishProfiles/
+*.Publish.xml
+
+### Test results
+TestResults
+
+### User-specific files
+*.suo
+*.user
+*.sln.docstates
+
+## Dotnet End ###
+
+## Golang Begin ##
+
+### Golang build results
+*.dylib
+
+### Golang workspace file
+go.work
+
+## Golang End ##
+
+## Java Begin ##
+
+### Java build results
+*.class
+
+### Java or IDEA Plugin
+arthas-output/
+
+## Java End ##
+
+## Python Begin ##
+
+### Python build results
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+### Python virtual environment
+venv/
+.venv/
+env/
+.env/
+.env
+.env.*.local
+
+## Python End ##
+
+## Rust Begin ##
+
+### Rust build results
+*.pdb
+### Rust cargo files
+Cargo.lock
+!src/client/Cargo.lock
+.cargo/
+!.cargo/
+!.cargo/config.toml
+src/client/.cargo-home/
+src/client/target/
+
+### Rust tool files
+.clippy/
+.rustfmt/
+
+### Rust temp files
+**/*.rs.bk
+*.dSYM/
+*.profdata
+*.gcda
+*.gcno
+
+## Rust End ##
+
+## Other Begin ##
+
+### Config files
+*.test.json
+*.release.json
+
+### Log files
+log/
+logs/
+*.log
+
+### System files
+.DS_Store
+.DS_Store*
+Thumbs.db
+ehthumbs.db
+
+### Zip files
+*.zip
+*.rar
+*.7z
+
+### Temp files
+tmp/
+temp/
+
+### playwright
+playwright-output/
+.playwright-cli/
+
+
+## Other End ##
+
+## Don't Ignore Begin ##
+
+### Gallery local config & env
+config/gallery.toml
+app.env
+src/web/.env.local
+src/web/.env.*.local
+
+## Don't Ignore End ##
+
+# End of https://ken.io
