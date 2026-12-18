@@ -186,6 +186,9 @@ playwright-output/
 
 ## Don't Ignore Begin ##
 
+### npx installer entrypoint (project bin/)
+!bin/
+
 ### Gallery local config & env
 config/gallery.toml
 app.env
