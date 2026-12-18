@@ -22,6 +22,29 @@ OpenCode CLI/TUI plugin that shows **OpenCode Go / Go Plus** remaining allowance
 
 ## Install
 
+### One-liner (recommended)
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/naexlab/opencode-usage/main/install.sh | bash
+# or, with Node installed:
+npx github:naexlab/opencode-usage
+```
+
+The installer clones the plugin into OpenCode's global plugin discovery
+directory (`~/.config/opencode/plugins/opencode-usage`) and asks for the
+Console API key (needs **Usage: Read**). The key is stored in
+`~/.config/opencode/go-usage.json` (chmod 600); the plugin also reads
+`OPENCODE_CONSOLE_API_KEY` and `cli.json` plugin options.
+
+Flags: `--key oc_sk_...`, `--range 7d|30d|90d` (default `30d`), `--uninstall`,
+`--force`. Re-running the installer updates the clone. GitCode is used as an
+automatic fallback if the GitHub clone fails.
+
+Review the script first if you prefer not to pipe remote code:
+https://raw.githubusercontent.com/naexlab/opencode-usage/main/install.sh
+
+### Manual
+
 Add this directory to `plugins` in `~/.config/opencode/cli.json`:
 
 ```json
@@ -42,13 +65,15 @@ token usage and Top 5 Go models with the web, configure a Console API key.
    service account key). The key's workspace must be the Go workspace, and it
    needs **Usage: Read** (the **Read only** preset includes it). Member keys
    cannot read workspace usage and return HTTP 403.
-2. Provide the key to the plugin, either via environment variable:
+2. Provide the key to the plugin, in one of three ways:
 
-```sh
-export OPENCODE_CONSOLE_API_KEY="oc_sk_..."
-```
-
-   or via plugin options in `cli.json`:
+   - environment variable: `export OPENCODE_CONSOLE_API_KEY="oc_sk_..."`
+   - `cli.json` plugin options (see below)
+   - key file `~/.config/opencode/go-usage.json` (what the installer writes):
+     ```json
+     { "consoleApiKey": "oc_sk_...", "consoleRange": "30d" }
+     ```
+     Priority: `cli.json` options → environment variable → key file.
 
 ```json
 {
@@ -125,11 +150,28 @@ const stats = await context.client.experimental.session.stats({ tools: "none" })
 - Command palette: `ctrl+p` → **Show usage**
 - The plugin registers command ID `usage.show`, which overrides the built-in `/usage` (View usage) command so `/usage` opens this enhanced dialog.
 
+## Push to both remotes
+
+The repo has three remotes: `github`, `gitcode`, and a `both` remote whose push
+URLs point to both platforms:
+
+```sh
+git push both main   # pushes to GitHub + GitCode at once
+git pushboth         # alias for the command above (repo-local git alias)
+```
+
+Fetch/pull still targets one remote at a time (`git fetch github`,
+`git fetch gitcode`); `both` is push-only convenience. If one platform rejects
+the push (e.g. non-fast-forward), the other may already be updated — resolve
+and push the remaining one separately.
+
 ## Layout
 
 ```text
 package.json      plugin package description, exports["./tui"] points to the TUI entry
 src/tui.tsx       TUI plugin source
+bin/init.js       npx entrypoint (wraps install.sh)
+install.sh        one-liner installer / uninstaller
 .nvmrc            Node 26 for local tooling only (typecheck / editor support)
 ```
 

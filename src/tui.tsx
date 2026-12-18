@@ -1,4 +1,6 @@
 import { Plugin, usePlugin } from "@opencode/plugin/tui"
+import { readFileSync } from "node:fs"
+import { homedir } from "node:os"
 import { Show, createSignal } from "solid-js"
 
 type Meter = { percent: number; limited: boolean; resetsAt: number }
@@ -41,6 +43,17 @@ const CONSOLE_RANGES = new Set(["7d", "30d", "90d"])
 const REFRESH_MS = 60_000
 const SIDEBAR_NAME_WIDTH = 20
 const DIALOG_NAME_WIDTH = 24
+
+function readKeyFile(): { consoleApiKey?: string; consoleRange?: string } | null {
+  try {
+    const dir = process.env.XDG_CONFIG_HOME ?? `${homedir()}/.config`
+    const raw = readFileSync(`${dir}/opencode/go-usage.json`, "utf8")
+    const parsed = JSON.parse(raw)
+    return parsed && typeof parsed === "object" ? parsed : null
+  } catch {
+    return null
+  }
+}
 
 function remaining(meter: Meter) {
   return Math.max(0, Math.round(100 - meter.percent))
@@ -176,9 +189,16 @@ function parseConsoleUsage(text: string, range: string, goModelIds: Set<string>)
 export default Plugin.define({
   id: "local.go-usage",
   async setup(context) {
+    const keyFile = readKeyFile()
     const consoleApiKey =
-      (context.options?.consoleApiKey as string | undefined) ?? process.env.OPENCODE_CONSOLE_API_KEY
-    const consoleRangeOption = (context.options?.consoleRange as string | undefined) ?? "30d"
+      (context.options?.consoleApiKey as string | undefined) ??
+      process.env.OPENCODE_CONSOLE_API_KEY ??
+      keyFile?.consoleApiKey
+    const consoleRangeOption =
+      (context.options?.consoleRange as string | undefined) ??
+      process.env.OPENCODE_CONSOLE_RANGE ??
+      keyFile?.consoleRange ??
+      "30d"
     const consoleRange = CONSOLE_RANGES.has(consoleRangeOption) ? consoleRangeOption : "30d"
 
     const [limits, setLimits] = createSignal<Limits | null>(null)
@@ -187,7 +207,7 @@ export default Plugin.define({
     const [statsStatus, setStatsStatus] = createSignal<Status>("loading")
     const [consoleUsage, setConsoleUsage] = createSignal<ConsoleUsage | null>(null)
     const [consoleError, setConsoleError] = createSignal<string | null>(
-      consoleApiKey ? null : "no Console API key configured",
+      consoleApiKey ? null : "no Console API key configured (options, OPENCODE_CONSOLE_API_KEY, or go-usage.json)",
     )
     const goModelIds = new Set<string>()
     const location = context.location ?? context.data.location.default()
@@ -280,7 +300,7 @@ export default Plugin.define({
           })(),
         )
       } else {
-        setConsoleError("no Console API key configured")
+        setConsoleError("no Console API key configured (options, OPENCODE_CONSOLE_API_KEY, or go-usage.json)")
       }
 
       return Promise.allSettled(tasks).then(() => {

@@ -1,9 +1,29 @@
 {
-  "name": "opencode-usage",
+  "name": "@naexlab/opencode-usage",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "OpenCode TUI plugin that shows OpenCode Go / Go Plus remaining allowance",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:naexlab/opencode-usage.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-go",
+    "tui"
+  ],
+  "bin": {
+    "opencode-usage-init": "bin/init.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "install.sh",
+    "README.md"
+  ],
   "exports": {
     "./tui": "./src/tui.tsx"
   },
@@ -16,3 +36,4 @@
     "solid-js": ">=1.9.0"
   }
 }
+
